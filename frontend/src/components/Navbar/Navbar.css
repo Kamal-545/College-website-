@@ -1,0 +1,301 @@
+/* ---------- 3D animated navbar ----------
+   The header is a zero-height sticky anchor; the bar floats over the page,
+   so pages need ~110px of top padding (hero / login already have it). */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 0;
+}
+
+.navbar-stage {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  perspective: 1100px;
+}
+
+.navbar-bar {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 50%;
+  position: relative;
+  width: 100%;
+  max-width: 1240px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 14px 10px 18px;
+  border-radius: 20px;
+  background:
+    radial-gradient(260px 120px at var(--gx) 0%, rgba(227, 176, 75, 0.22), transparent 70%),
+    linear-gradient(135deg, rgba(10, 26, 63, 0.93), rgba(16, 42, 99, 0.9));
+  border: 1px solid rgba(227, 176, 75, 0.3);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  /* the last shadow is the bar's "thickness" */
+  box-shadow:
+    0 18px 40px -14px rgba(5, 12, 32, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 6px 0 -2px var(--navy-deep);
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, padding 0.3s ease;
+  will-change: transform;
+}
+
+.is-scrolled .navbar-bar {
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+
+/* ---------- Brand ---------- */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand-coin {
+  width: 52px;
+  height: 52px;
+  padding: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 0 2px var(--gold), 0 4px 10px rgba(0, 0, 0, 0.35);
+  perspective: 500px;
+  transition: width 0.3s, height 0.3s;
+}
+
+.is-scrolled .brand-coin {
+  width: 44px;
+  height: 44px;
+}
+
+.brand-coin img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.brand:hover .brand-coin img,
+.brand:focus-visible .brand-coin img {
+  animation: coin-spin 0.9s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+@keyframes coin-spin {
+  to { transform: rotateY(360deg); }
+}
+
+.brand-text strong {
+  display: block;
+  color: #ffffff;
+  font-family: var(--display);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.brand-text small {
+  display: block;
+  color: var(--gold-soft);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* ---------- Links: each one is a 3D tile that flips on X ---------- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-link {
+  display: block;
+  height: 38px;
+  perspective: 700px;
+  color: #dbe5ff;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nl-inner {
+  position: relative;
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translateZ(-19px);
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.nav-link:hover .nl-inner,
+.nav-link:focus-visible .nl-inner,
+.nav-link.active .nl-inner {
+  transform: translateZ(-19px) rotateX(-90deg);
+}
+
+.nl-face {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 10px;
+  white-space: nowrap;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.nl-front {
+  position: relative;
+  transform: translateZ(19px);
+}
+
+.nl-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateX(90deg) translateZ(19px);
+  color: var(--navy);
+  font-weight: 700;
+  background: linear-gradient(var(--gold-soft), #d9a23a);
+  box-shadow: 0 3px 0 var(--gold-deep);
+}
+
+/* ---------- Student Login: a pressable 3D button ---------- */
+.nav-cta {
+  margin-left: 8px;
+  padding: 11px 22px;
+  border-radius: 12px;
+  color: var(--navy);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  background: linear-gradient(var(--gold-soft), var(--gold));
+  box-shadow: 0 5px 0 var(--gold-deep), 0 10px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 var(--gold-deep), 0 14px 22px rgba(0, 0, 0, 0.32);
+}
+
+.nav-cta:active,
+.nav-cta.active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--gold-deep), 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.nav-link:focus-visible,
+.nav-cta:focus-visible,
+.brand:focus-visible,
+.menu-toggle:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* ---------- Mobile menu toggle (three bars morph into an X) ---------- */
+.menu-toggle {
+  display: none;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(227, 176, 75, 0.4);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  position: relative;
+}
+
+.menu-toggle span {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold-soft);
+  transition: transform 0.35s ease, opacity 0.2s ease;
+}
+
+.menu-toggle span:nth-child(1) { top: 15px; }
+.menu-toggle span:nth-child(2) { top: 22px; }
+.menu-toggle span:nth-child(3) { top: 29px; }
+
+.menu-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle.open span:nth-child(2) { opacity: 0; }
+.menu-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 1060px) {
+  .nl-face { padding: 0 10px; }
+  .nav-link { font-size: 14px; }
+  .nav-cta { padding: 10px 16px; font-size: 14px; }
+  .brand-text small { display: none; }
+}
+
+@media (max-width: 900px) {
+  .menu-toggle { display: block; }
+
+  /* the menu panel unfolds from the bar like a hinged flap */
+  .nav-links {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 12px;
+    border-radius: 18px;
+    border: 1px solid rgba(227, 176, 75, 0.3);
+    background: linear-gradient(160deg, var(--navy), var(--navy-2));
+    box-shadow: 0 24px 40px -12px rgba(5, 12, 32, 0.7);
+    transform-origin: top center;
+    transform: perspective(900px) rotateX(-80deg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.3s, visibility 0s 0.5s;
+  }
+
+  .nav-links.active {
+    transform: perspective(900px) rotateX(0deg);
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+
+  .nav-link { height: auto; perspective: none; }
+  .nl-inner,
+  .nav-link:hover .nl-inner,
+  .nav-link.active .nl-inner { transform: none; }
+  .nl-front {
+    transform: none;
+    height: auto;
+    justify-content: flex-start;
+    padding: 13px 14px;
+    font-size: 16px;
+    border-left: 3px solid transparent;
+  }
+  .nl-back { display: none; }
+  .nav-link.active .nl-front {
+    color: var(--gold-soft);
+    font-weight: 700;
+    background: rgba(227, 176, 75, 0.12);
+    border-left-color: var(--gold);
+  }
+  .nav-link:hover .nl-front { background: rgba(255, 255, 255, 0.06); }
+  .nav-cta { margin: 8px 0 4px; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .navbar-stage { padding: 0 10px; }
+  .brand-coin { width: 44px; height: 44px; }
+  .brand-text strong { font-size: 19px; }
+}

@@ -1,0 +1,73 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary-color: #1746A2;
+  --secondary-color: #FFFFFF;
+  --dark-color: #172554;
+  --text-color: #334155;
+  --light-bg: #F5F8FF;
+  --border-color: #E2E8F0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--secondary-color);
+  color: var(--text-color);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Smooth scrolling + offset for the sticky navbar */
+html {
+  scroll-behavior: smooth;
+}
+
+section[id],
+footer[id] {
+  scroll-margin-top: 90px;
+}
+
+/* 3D theme tokens (navbar, hero, student login) */
+:root {
+  --navy: #0a1a3f;
+  --navy-2: #102a63;
+  --navy-deep: #060f26;
+  --gold: #e3b04b;
+  --gold-soft: #f2c867;
+  --gold-deep: #a87a1f;
+  --display: 'Fraunces', Georgia, serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

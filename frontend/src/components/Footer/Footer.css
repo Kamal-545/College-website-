@@ -1,0 +1,185 @@
+.footer {
+  background: #172554;
+  color: #cbd5e1;
+  margin-top: 0;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+  gap: 48px;
+  padding: 70px 0 50px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.footer-logo img {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 4px;
+}
+
+.footer-logo h3 {
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.footer-logo p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.footer-description {
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 24px;
+  max-width: 340px;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.footer-socials a {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-size: 15px;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.footer-socials a:hover {
+  background: #1746a2;
+  transform: translateY(-3px);
+}
+
+.footer-col h4 {
+  position: relative;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 26px;
+  padding-bottom: 12px;
+}
+
+.footer-col h4::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 36px;
+  height: 3px;
+  border-radius: 3px;
+  background: #3b82f6;
+}
+
+.footer-col ul {
+  list-style: none;
+}
+
+.footer-col li {
+  margin-bottom: 13px;
+  font-size: 15px;
+}
+
+.footer-col li a {
+  transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.footer-col li a:hover {
+  color: #ffffff;
+}
+
+.footer-col ul:not(.footer-contact) li a:hover {
+  padding-left: 5px;
+}
+
+.footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  line-height: 1.6;
+}
+
+.footer-contact svg {
+  flex-shrink: 0;
+  margin-top: 5px;
+  color: #60a5fa;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-bottom-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 0;
+  font-size: 14px;
+}
+
+.footer-bottom-links {
+  display: flex;
+  gap: 24px;
+}
+
+.footer-bottom-links a:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 992px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    padding: 50px 0 30px;
+  }
+
+  .footer-bottom-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* ===== 3D animated blue footer (third animation) ===== */
+.footer{position:relative;overflow:hidden;background:linear-gradient(180deg,#0b2a80 0%,#071a4a 60%,#050f33 100%)}
+.footer>.container,.footer>.footer-bottom{position:relative;z-index:2}
+.f3d{position:absolute;inset:0;z-index:1;pointer-events:none;perspective:700px;overflow:hidden}
+.f3d .grid3d{position:absolute;left:-50%;right:-50%;bottom:-10%;height:70%;
+  background-image:linear-gradient(rgba(96,165,250,.38) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.38) 1px,transparent 1px);
+  background-size:56px 56px;transform:rotateX(68deg);transform-origin:50% 100%;animation:gridmove 4s linear infinite;
+  -webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+@keyframes gridmove{to{background-position:0 56px}}
+.f3d .orb{position:absolute;border-radius:50%;filter:blur(70px);background:#3b82f6;opacity:.4;animation:forb 12s ease-in-out infinite}
+.f3d .o1{width:300px;height:300px;top:-90px;left:8%}.f3d .o2{width:340px;height:340px;top:-60px;right:4%;background:#60a5fa;animation-delay:-5s}
+@keyframes forb{50%{transform:translate(40px,30px) scale(1.15)}}
+.f3d .cube{position:absolute;width:40px;height:40px;border:2px solid rgba(147,197,253,.55);background:rgba(96,165,250,.14);border-radius:7px;animation:fcube 14s linear infinite}
+.f3d .c1{top:14%;left:3%}.f3d .c2{top:30%;right:7%;width:28px;height:28px;animation-duration:10s}
+.f3d .c3{bottom:26%;left:46%;width:24px;height:24px;animation-duration:17s}.f3d .c4{top:10%;left:60%;width:32px;height:32px;animation-duration:12s}
+@keyframes fcube{from{transform:rotateX(0) rotateY(0) translateY(0)}50%{transform:rotateX(180deg) rotateY(180deg) translateY(-20px)}to{transform:rotateX(360deg) rotateY(360deg) translateY(0)}}
+.footer-socials a{box-shadow:0 8px 18px rgba(0,0,0,.35)}.footer-socials a:hover{transform:translateY(-5px) rotateY(180deg)}

@@ -1,0 +1,246 @@
+/* ---------- 3D landing hero ---------- */
+.hero3d {
+  position: relative;
+  min-height: 100vh;
+  padding: 120px 0 70px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    linear-gradient(100deg, #060f26 8%, rgba(10, 26, 63, 0.86) 55%, rgba(10, 26, 63, 0.62)),
+    url("/images/banners/college-campus.png") center / cover no-repeat;
+}
+
+.hero3d-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  align-items: center;
+  gap: 30px;
+}
+
+/* ---------- Text ---------- */
+.hero3d-text h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(38px, 5.2vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+.h-line { display: block; }
+
+/* the one orchestrated load moment: words rise out of a tilted plane */
+.h-word {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  animation: word-in 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(var(--w) * 0.12s + 0.15s);
+}
+
+@keyframes word-in {
+  from { opacity: 0; transform: perspective(600px) rotateX(-70deg) translateY(30px); }
+  to   { opacity: 1; transform: perspective(600px) rotateX(0) translateY(0); }
+}
+
+.hero3d-text p {
+  max-width: 520px;
+  font-size: 19px;
+  line-height: 1.7;
+  color: #d5e0ff;
+  margin-bottom: 34px;
+}
+
+.hero3d-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: center;
+}
+
+.btn-3d {
+  padding: 16px 32px;
+  border: none;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  background: linear-gradient(var(--gold-soft), var(--gold));
+  box-shadow: 0 6px 0 var(--gold-deep), 0 14px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-3d:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 0 var(--gold-deep), 0 18px 28px rgba(0, 0, 0, 0.38);
+}
+
+.btn-3d:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--gold-deep), 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-ghost {
+  padding: 15px 28px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--gold-soft);
+}
+
+.btn-3d:focus-visible,
+.btn-ghost:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 3px;
+}
+
+/* ---------- 3D scene ---------- */
+.scene {
+  --rx: 0deg;
+  --ry: 0deg;
+  --pw: 200px;
+  --ph: 250px;
+  --r: 225px;
+  position: relative;
+  height: 540px;
+  perspective: 1400px;
+}
+
+/* grid floor with a slow scroll, fading out at the rim */
+.floor {
+  position: absolute;
+  left: 50%;
+  bottom: -40px;
+  width: 700px;
+  height: 700px;
+  margin-left: -350px;
+  border-radius: 50%;
+  transform: rotateX(74deg);
+  background-image:
+    linear-gradient(rgba(227, 176, 75, 0.42) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(227, 176, 75, 0.42) 1px, transparent 1px);
+  background-size: 44px 44px;
+  -webkit-mask-image: radial-gradient(circle, #000 25%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 25%, transparent 68%);
+  animation: floor-scroll 6s linear infinite;
+}
+
+@keyframes floor-scroll {
+  to { background-position: 0 44px, 44px 0; }
+}
+
+.core {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 120px;
+  height: 120px;
+  margin-left: -60px;
+  padding: 8px;
+  z-index: 3;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 3px var(--gold),
+    0 0 50px 8px rgba(227, 176, 75, 0.45);
+  animation: bob 4.5s ease-in-out infinite;
+}
+
+.core img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes bob {
+  50% { transform: translateY(-14px); }
+}
+
+.tilt {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(9deg + var(--rx))) rotateY(var(--ry));
+  transition: transform 0.25s ease-out;
+}
+
+.ring {
+  position: absolute;
+  top: 150px;
+  left: 50%;
+  width: var(--pw);
+  height: var(--ph);
+  margin-left: calc(var(--pw) / -2);
+  list-style: none;
+  transform-style: preserve-3d;
+  animation: ring-spin 34s linear infinite;
+}
+
+.scene:hover .ring { animation-play-state: paused; }
+
+@keyframes ring-spin {
+  to { transform: rotateY(360deg); }
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 20px;
+  border-radius: 18px;
+  color: #ffffff;
+  background: linear-gradient(160deg, rgba(23, 70, 162, 0.88), rgba(10, 26, 63, 0.94));
+  border: 1px solid rgba(227, 176, 75, 0.55);
+  box-shadow: inset 0 0 30px rgba(227, 176, 75, 0.12), 0 20px 40px rgba(0, 0, 0, 0.4);
+  transform: rotateY(calc(var(--i) * 60deg)) translateZ(var(--r));
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.panel svg {
+  font-size: 44px;
+  color: var(--gold-soft);
+  margin-bottom: 6px;
+}
+
+.panel h3 {
+  font-family: var(--display);
+  font-size: 23px;
+  line-height: 1.15;
+}
+
+.panel p {
+  font-size: 14px;
+  color: #b9c9f5;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .hero3d { padding-top: 110px; }
+  .hero3d-grid { grid-template-columns: 1fr; }
+  .scene { height: 470px; }
+}
+
+@media (max-width: 520px) {
+  .scene { --pw: 160px; --ph: 210px; --r: 185px; height: 420px; }
+  .ring { top: 135px; }
+  .core { width: 96px; height: 96px; margin-left: -48px; }
+  .panel svg { font-size: 34px; }
+  .panel h3 { font-size: 19px; }
+  .hero3d-text p { font-size: 16px; }
+  .floor { width: 520px; height: 520px; margin-left: -260px; }
+}

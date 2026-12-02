@@ -1,0 +1,96 @@
+
+.facilities-section {
+  padding: 85px 0;
+  background: #ffffff;
+}
+
+.facilities-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 45px;
+}
+
+.facilities-heading span {
+  color: #1746a2;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.facilities-heading h2 {
+  color: #172554;
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.facilities-heading p {
+  color: #64748b;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.facility-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 28px 22px;
+  background: #f5f8ff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+.facility-card:hover {
+  transform: translateY(-5px);
+  border-color: #1746a2;
+}
+
+.facility-icon {
+  width: 55px;
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border-radius: 10px;
+  font-size: 27px;
+}
+
+.facility-card h3 {
+  color: #172554;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.facility-card p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .facilities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .facilities-section {
+    padding: 55px 0;
+  }
+
+  .facilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .facilities-heading h2 {
+    font-size: 28px;
+  }
+}
